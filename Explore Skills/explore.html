@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Skills | SkillSwap AI</title>
+    <link rel="stylesheet" href="explore.css">
+</head>
+<body>
+
+    <div class="explore-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <img
+                    src="https://res.cloudinary.com/bwxv8bdn/image/upload/v1796287269/YBmudN9M_LECKP_FZhBw7_DXIUaYGf.png"
+                    alt="SkillSwap AI Logo">
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="../Dashboard/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="explore.html" class="nav-link active">Explore Skills</a>
+                <a href="#" class="nav-link">My Connections</a>
+                <a href="#" class="nav-link">My Profile</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button id="logoutBtn" class="logout-btn">Logout</button>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Explore Skills</h2>
+                    <p>Discover people and exchange knowledge.</p>
+                </div>
+
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <span id="headerUserName">User</span>
+                </div>
+            </header>
+
+
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <p class="welcome-label">SKILLSWAP COMMUNITY</p>
+                <h1>Discover Skills & People</h1>
+                <p>
+                    Find people who can teach what you want to learn
+                    and share the skills you already know.
+                </p>
+            </section>
+
+
+            <!-- Search Section -->
+            <section class="search-section">
+                <input
+                    type="text"
+                    id="skillSearch"
+                    placeholder="Search by name or skill...">
+
+                <select id="skillFilter">
+                    <option value="all">All Skills</option>
+                    <option value="teach">Skills They Can Teach</option>
+                    <option value="learn">Skills They Want to Learn</option>
+                </select>
+            </section>
+
+
+            <!-- Members Section -->
+            <section class="members-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Explore Members</h2>
+                        <p>Find your next skill exchange partner.</p>
+                    </div>
+                </div>
+
+                <div id="membersContainer" class="members-grid">
+                    <p>Loading members...</p>
+                </div>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+                <p>© 2026 SkillSwap AI. Learn Together. Grow Together.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="explore.js"></script>
+
+</body>
+</html>
