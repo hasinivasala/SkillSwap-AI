@@ -1,0 +1,520 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: #0b1020;
+    color: white;
+}
+
+.login-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Left Section */
+
+.login-left {
+    flex: 1;
+    background:
+        linear-gradient(rgba(8, 12, 30, 0.85),
+                        rgba(8, 12, 30, 0.90)),
+        url("https://res.cloudinary.com/bwxv8bdn/image/upload/v1796285101/7_Proven_Cost-Saving_Strategies_for_Canadian_Small_Businesses_in_2026.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 35px 55px;
+}
+
+.brand img {
+    width: 190px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.welcome-content {
+    max-width: 480px;
+    margin-bottom: 100px;
+}
+
+.welcome-content h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    margin-bottom: 20px;
+}
+
+.welcome-content p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #d4d8e8;
+}
+
+/* Right Section */
+
+.login-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 25px;
+    background: #0b1020;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+}
+
+.login-card h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #aeb6cc;
+    margin-bottom: 32px;
+    line-height: 1.5;
+}
+
+/* Form */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #343b55;
+    border-radius: 9px;
+    background: #151b30;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #7860f5;
+    box-shadow: 0 0 0 3px rgba(120, 96, 245, 0.15);
+}
+
+.form-group input::placeholder {
+    color: #858da5;
+}
+
+/* Password */
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 65px;
+}
+
+.password-box button {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #a99aff;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Remember and Forgot Password */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #c3c8d8;
+}
+
+.form-options a,
+.signup-text a {
+    color: #a99aff;
+    text-decoration: none;
+}
+
+.form-options a:hover,
+.signup-text a:hover {
+    text-decoration: underline;
+}
+
+/* Login Button */
+
+.login-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(100deg, #3188f5, #8138ed);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    opacity: 0.88;
+    transform: translateY(-2px);
+}
+
+/* Divider */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 28px 0;
+    color: #858da5;
+    font-size: 13px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    background: #343b55;
+    flex: 1;
+}
+
+/* Bottom Links */
+
+.signup-text {
+    text-align: center;
+    color: #b9bfd0;
+    font-size: 14px;
+}
+
+.signup-text a {
+    font-weight: bold;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #a99aff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* Messages */
+
+.message {
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #f5bd75;
+}
+
+/* Responsive Design */
+
+@media (max-width: 800px) {
+
+    .login-container {
+        flex-direction: column;
+    }
+
+    .login-left {
+        min-height: 280px;
+        padding: 25px;
+    }
+
+    .welcome-content {
+        margin: 40px 0 10px;
+    }
+
+    .welcome-content h1 {
+        font-size: 32px;
+    }
+
+    .welcome-content p {
+        font-size: 15px;
+    }
+
+    .login-right {
+        padding: 45px 22px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .login-card h2 {
+        font-size: 25px;
+    }
+
+    .form-options {
+        align-items: flex-start;
+    }
+}
+
+/* ==============================
+   SIGNUP PAGE STYLES
+================================ */
+
+.signup-container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #0b1020;
+}
+
+/* Left Side */
+
+.signup-left {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 45px;
+    background:
+        linear-gradient(rgba(8, 13, 30, 0.78), rgba(8, 13, 30, 0.88)),
+        url("https://res.cloudinary.com/bwxv8bdn/image/upload/v1796285101/7_Proven_Cost-Saving_Strategies_for_Canadian_Small_Businesses_in_2026.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.signup-left .brand img {
+    width: 180px;
+    max-width: 100%;
+}
+
+.signup-left .welcome-content {
+    max-width: 480px;
+    margin: auto 0;
+}
+
+.signup-left .welcome-content h1 {
+    color: #ffffff;
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.signup-left .welcome-content p {
+    color: #d1d5e5;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Right Side */
+
+.signup-right {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 35px 20px;
+    overflow-y: auto;
+}
+
+.signup-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 30px;
+    margin: auto 0;
+    color: #ffffff;
+}
+
+.signup-card h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.signup-card .subtitle {
+    color: #aab2c8;
+    margin-bottom: 28px;
+    line-height: 1.6;
+}
+
+/* Section Headings */
+
+.form-section-title {
+    color: #b9a6ff;
+    font-size: 17px;
+    margin: 25px 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Form Fields */
+
+.signup-card .form-group {
+    margin-bottom: 18px;
+}
+
+.signup-card .form-group label {
+    display: block;
+    color: #e5e7eb;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.signup-card .form-group input,
+.signup-card .form-group select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #343c55;
+    border-radius: 9px;
+    background: #151d32;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.signup-card .form-group input::placeholder {
+    color: #8992a8;
+}
+
+.signup-card .form-group input:focus,
+.signup-card .form-group select:focus {
+    border-color: #9b7bff;
+    box-shadow: 0 0 0 3px rgba(155, 123, 255, 0.12);
+}
+
+.signup-card .form-group input[aria-invalid="true"] {
+    border-color: #ff7777;
+}
+
+.signup-card .field-error {
+    display: block;
+    margin-top: 6px;
+    color: #ff7777;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.signup-card .form-group select option {
+    background: #151d32;
+    color: #ffffff;
+}
+
+/* Create Account Button */
+
+.signup-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #7655e8, #4778ee);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.signup-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(118, 85, 232, 0.25);
+}
+
+/* Navigation and Messages */
+
+.signup-card .message {
+    margin-top: 12px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.signup-card .divider {
+    margin: 25px 0;
+}
+
+.signup-card .signup-text {
+    text-align: center;
+    color: #b7bfd2;
+    font-size: 14px;
+}
+
+.signup-card .signup-text a,
+.signup-card .back-home {
+    color: #a995ff;
+    text-decoration: none;
+}
+
+.signup-card .signup-text a:hover,
+.signup-card .back-home:hover {
+    text-decoration: underline;
+}
+
+.signup-card .back-home {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 850px) {
+    .signup-container {
+        grid-template-columns: 1fr;
+    }
+
+    .signup-left {
+        min-height: 260px;
+        padding: 30px;
+    }
+
+    .signup-left .welcome-content h1 {
+        font-size: 30px;
+    }
+
+    .signup-right {
+        padding: 20px 15px;
+    }
+
+    .signup-card {
+        padding: 20px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .signup-left {
+        min-height: 220px;
+        padding: 22px;
+    }
+
+    .signup-left .welcome-content h1 {
+        font-size: 26px;
+    }
+
+    .signup-card h2 {
+        font-size: 25px;
+    }
+}

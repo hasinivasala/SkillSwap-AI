@@ -1,0 +1,359 @@
+
+/* =====================================
+   SKILLSWAP AI - EXPLORE SKILLS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #20243a;
+}
+
+.explore-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    background: #171b35;
+    color: white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar-brand {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.sidebar-brand img {
+    width: 175px;
+    max-width: 100%;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #c4c8db;
+    padding: 14px 16px;
+    border-radius: 9px;
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #343b68;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: #343b68;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px 45px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.topbar h2 {
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+.topbar p,
+.section-heading p {
+    color: #858ba1;
+    font-size: 14px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #6657d9;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+/* WELCOME SECTION */
+
+.welcome-section {
+    background: linear-gradient(120deg, #252b52, #6555c8);
+    color: white;
+    padding: 40px;
+    border-radius: 18px;
+    margin-bottom: 35px;
+}
+
+.welcome-label {
+    color: #c5c1ff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+}
+
+.welcome-section h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.welcome-section > p:last-child {
+    color: #e0defc;
+    line-height: 1.7;
+}
+
+/* SEARCH SECTION */
+
+.search-section {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.search-section input,
+.search-section select {
+    padding: 15px;
+    border: 1px solid #e0e3ee;
+    border-radius: 9px;
+    background: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-section input {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-section select {
+    width: 220px;
+}
+
+.search-section input:focus,
+.search-section select:focus {
+    border-color: #6657d9;
+}
+
+/* MEMBERS SECTION */
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.members-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* MEMBER CARDS - FOR JAVASCRIPT */
+
+.member-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e8eaf2;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(25, 30, 65, 0.04);
+}
+
+.member-card h3 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.member-detail {
+    color: #737990;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+.member-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.skill-tag {
+    background: #efedff;
+    color: #5c4ac7;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.match-score {
+    color: #21865b;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+.connect-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #6555c8;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.connect-btn:hover {
+    background: #5041ad;
+}
+
+.no-members {
+    color: #858ba1;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    grid-column: 1 / -1;
+}
+
+/* FOOTER */
+
+.dashboard-footer {
+    text-align: center;
+    color: #9297a8;
+    font-size: 13px;
+    margin-top: 55px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    .main-content {
+        padding: 28px 25px;
+    }
+
+    .members-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .explore-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .sidebar-brand {
+        margin-bottom: 15px;
+    }
+
+    .sidebar-brand img {
+        width: 135px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .nav-link {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 12px;
+        padding-top: 0;
+    }
+
+    .logout-btn {
+        width: auto;
+        padding: 10px 20px;
+    }
+
+    .main-content {
+        padding: 22px 16px;
+    }
+
+    .welcome-section {
+        padding: 28px 22px;
+    }
+
+    .welcome-section h1 {
+        font-size: 25px;
+    }
+
+    .search-section {
+        flex-direction: column;
+    }
+
+    .search-section select {
+        width: 100%;
+    }
+
+    .topbar h2 {
+        font-size: 20px;
+    }
+}

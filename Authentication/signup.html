@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | SkillSwap AI</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+    <div class="signup-container">
+
+        <!-- Left Section -->
+        <div class="signup-left">
+
+            <a href="../Landing Page/index.html" class="brand">
+                <img
+                    src="https://res.cloudinary.com/bwxv8bdn/image/upload/v1796287269/YBmudN9M_LECKP_FZhBw7_DXIUaYGf.png"
+                    alt="SkillSwap AI Logo">
+            </a>
+
+            <div class="welcome-content">
+                <h1>Start Your Skill Journey!</h1>
+                <p>
+                    Share what you know, learn something new and
+                    connect with people who are ready to grow together.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Right Section -->
+        <div class="signup-right">
+
+            <div class="signup-card">
+
+                <h2>Create Your Account</h2>
+                <p class="subtitle">
+                    Join our community and start exchanging skills.
+                </p>
+
+                <form id="signupForm">
+
+                    <!-- Personal Details -->
+                    <h3 class="form-section-title">Personal Details</h3>
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Enter your full name"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input
+                            type="email"
+                            id="signupEmail"
+                            placeholder="Enter your email"
+                            aria-describedby="signupEmailError"
+                            required>
+                        <small id="signupEmailError" class="field-error" aria-live="polite"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input
+                            type="password"
+                            id="signupPassword"
+                            placeholder="Create a password"
+                            minlength="6"
+                            aria-describedby="signupPasswordError"
+                            required>
+                        <small id="signupPasswordError" class="field-error" aria-live="polite"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Re-enter your password"
+                            minlength="6"
+                            aria-describedby="confirmPasswordError"
+                            required>
+                        <small id="confirmPasswordError" class="field-error" aria-live="polite"></small>
+                    </div>
+
+                    <!-- Skill Details -->
+                    <h3 class="form-section-title">Your Skills</h3>
+
+                    <div class="form-group">
+                        <label for="teachSkills">Skills I Can Teach</label>
+                        <input
+                            type="text"
+                            id="teachSkills"
+                            placeholder="Example: Python, Excel, UI/UX"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="learnSkills">Skills I Want to Learn</label>
+                        <input
+                            type="text"
+                            id="learnSkills"
+                            placeholder="Example: Web Development, Java"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="skillLevel">My Current Skill Level</label>
+                        <select id="skillLevel" required>
+                            <option value="">Select your level</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="signup-btn">
+                        Create Account
+                    </button>
+
+                    <p id="signupMessage" class="message" aria-live="polite"></p>
+
+                </form>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <p class="signup-text">
+                    Already have an account?
+                    <a href="login.html">Login</a>
+                </p>
+
+                <a href="../Landing Page/index.html" class="back-home">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="auth.js"></script>
+
+</body>
+</html>

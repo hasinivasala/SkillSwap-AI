@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Connections | SkillSwap AI</title>
+    <link rel="stylesheet" href="connections.css">
+</head>
+<body>
+
+    <div class="connections-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img
+                    src="https://res.cloudinary.com/bwxv8bdn/image/upload/v1796287269/YBmudN9M_LECKP_FZhBw7_DXIUaYGf.png"
+                    alt="SkillSwap AI Logo">
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="../Dashboard/dashboard.html" class="nav-link">
+                    Dashboard
+                </a>
+
+                <a href="../Explore Skills/explore.html" class="nav-link">
+                    Explore Skills
+                </a>
+
+                <a href="connections.html" class="nav-link active">
+                    My Connections
+                </a>
+
+                <a href="../My_profile/profile.html" class="nav-link">
+                    My Profile
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button id="logoutBtn" class="logout-btn">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <div>
+                    <h2>My Connections</h2>
+                    <p>Manage your skill exchange connections.</p>
+                </div>
+
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <span id="headerUserName">User</span>
+                </div>
+            </header>
+
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <p class="welcome-label">YOUR SKILLSWAP NETWORK</p>
+                <h1>Build Your Learning Community</h1>
+                <p>
+                    Connect with people, accept skill exchange requests
+                    and start learning together.
+                </p>
+            </section>
+
+            <!-- Received Requests -->
+            <section class="connection-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Received Requests</h2>
+                        <p>People who want to connect with you.</p>
+                    </div>
+                </div>
+
+                <div id="receivedRequests" class="connections-grid">
+                    <p>Loading requests...</p>
+                </div>
+            </section>
+
+            <!-- Sent Requests -->
+            <section class="connection-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Sent Requests</h2>
+                        <p>Track the requests you have sent.</p>
+                    </div>
+                </div>
+
+                <div id="sentRequests" class="connections-grid">
+                    <p>Loading requests...</p>
+                </div>
+            </section>
+
+            <!-- Accepted Connections -->
+            <section class="connection-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>My Connections</h2>
+                        <p>Your accepted skill exchange partners.</p>
+                    </div>
+                </div>
+
+                <div id="acceptedConnections" class="connections-grid">
+                    <p>Loading connections...</p>
+                </div>
+            </section>
+
+            <footer class="dashboard-footer">
+                <p>© 2026 SkillSwap AI. Learn Together. Grow Together.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="connections.js"></script>
+</body>
+</html>
