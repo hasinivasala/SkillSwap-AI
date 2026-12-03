@@ -1,1 +1,1 @@
-# SkillSwap-AI
+# SkillSwap
