@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat | SkillSwap AI</title>
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+
+    <div class="chat-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <img
+                    src="https://res.cloudinary.com/bwxv8bdn/image/upload/v1796287269/YBmudN9M_LECKP_FZhBw7_DXIUaYGf.png"
+                    alt="SkillSwap AI Logo">
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="../Dashboard/dashboard.html" class="nav-link">
+                    Dashboard
+                </a>
+
+                <a href="../Explore Skills/explore.html" class="nav-link">
+                    Explore Skills
+                </a>
+
+                <!-- My Connections Dropdown -->
+                <details class="nav-dropdown" open>
+
+                    <summary class="nav-link active">
+                        My Connections
+                    </summary>
+
+                    <div class="dropdown-menu">
+                        <a href="chat.html" class="nav-link active">
+                            Messages
+                        </a>
+                    </div>
+
+                </details>
+
+                <!-- My Profile -->
+                <a href="#" class="nav-link">
+                    My Profile
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button id="logoutBtn" class="logout-btn">
+                    Logout
+                </button>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Chat Area -->
+        <main class="main-content">
+
+            <!-- Top Bar -->
+            <header class="topbar">
+                <div>
+                    <h2>Messages</h2>
+                    <p>Learn, share and connect with your partners.</p>
+                </div>
+
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <span id="headerUserName">User</span>
+                </div>
+            </header>
+
+
+            <!-- Chat Layout -->
+            <section class="chat-layout">
+
+                <!-- Connections List -->
+                <div class="chat-contacts">
+
+                    <div class="contacts-heading">
+                        <h2>Your Conversations</h2>
+                        <p>Chat with your accepted connections.</p>
+                    </div>
+
+                    <div id="connectionsList" class="connections-list">
+                        <p class="loading-text">Loading conversations...</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Conversation Window -->
+                <div class="conversation-area">
+
+                    <!-- Empty State -->
+                    <div id="emptyChatState" class="empty-chat-state">
+                        <div class="empty-chat-icon">✉</div>
+                        <h2>Your learning conversations start here!</h2>
+                        <p>Select an accepted connection to start chatting.</p>
+                    </div>
+
+
+                    <!-- Active Conversation -->
+                    <div id="activeChat" class="active-chat" hidden>
+
+                        <div class="chat-header">
+
+                            <div class="chat-contact-avatar" id="chatContactAvatar">
+                                U
+                            </div>
+
+                            <div>
+                                <h3 id="chatHeaderName">Connection Name</h3>
+                                <p id="chatHeaderStatus">SkillSwap Connection</p>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Messages -->
+                        <div id="messagesContainer" class="messages-container">
+                        </div>
+
+
+                        <!-- Message Input -->
+                        <form id="chatForm" class="chat-input-area">
+
+                            <input
+                                type="text"
+                                id="messageInput"
+                                placeholder="Write your message..."
+                                autocomplete="off"
+                                maxlength="1000"
+                                required>
+
+                            <button type="submit" id="sendBtn">
+                                Send
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+                <p>© 2026 SkillSwap AI. Learn Together. Grow Together.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="chat.js"></script>
+
+</body>
+</html>

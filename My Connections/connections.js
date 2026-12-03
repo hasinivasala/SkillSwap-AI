@@ -53,7 +53,7 @@ function getSkills(skills) {
         .filter(skill => skill.length > 0);
 }
 
-// Prevent HTML injection in displayed text
+// Prevent HTML injection
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
         "&": "&amp;",
@@ -77,7 +77,7 @@ function createSkillTags(skills) {
     ).join("");
 }
 
-// Render a connection card
+// Create connection card
 function createCard(name, teachSkills, learnSkills, status, actions = "") {
     return `
         <div class="connection-card">
@@ -140,12 +140,12 @@ function displayConnections() {
         request.status === "pending"
     );
 
-    // Requests sent by current user
+    // Sent requests
     const sent = connections.filter(request =>
         String(request.fromUserId) === String(currentUser.id)
     );
 
-    // Accepted connections involving current user
+    // Accepted connections
     const accepted = connections.filter(request =>
         request.status === "accepted" &&
         (
@@ -177,13 +177,13 @@ function displayConnections() {
                 <div class="action-buttons">
                     <button class="accept-btn"
                         data-action="accept"
-                        data-id="${request.id}">
+                        data-id="${escapeHTML(request.id)}">
                         Accept
                     </button>
 
                     <button class="reject-btn"
                         data-action="reject"
-                        data-id="${request.id}">
+                        data-id="${escapeHTML(request.id)}">
                         Reject
                     </button>
                 </div>
@@ -243,7 +243,7 @@ function displayConnections() {
                 <div class="action-buttons">
                     <button class="chat-btn"
                         data-action="chat"
-                        data-id="${request.id}">
+                        data-user-id="${escapeHTML(partner.id)}">
                         Chat
                     </button>
                 </div>
@@ -253,20 +253,47 @@ function displayConnections() {
     }
 }
 
-// Handle Accept and Reject buttons
+// Handle Accept, Reject and Chat buttons
 document.addEventListener("click", function(event) {
     const button = event.target.closest("button[data-action]");
 
     if (!button) return;
 
     const action = button.dataset.action;
-    const requestId = button.dataset.id;
 
+    // Open selected partner's chat
     if (action === "chat") {
-        alert("Chat functionality is our next step!");
+        const partnerId = button.dataset.userId;
+
+        const acceptedConnection = getConnections().some(request => {
+            const isAccepted = request.status === "accepted";
+
+            const isThisPair =
+                (
+                    String(request.fromUserId) === String(currentUser.id) &&
+                    String(request.toUserId) === String(partnerId)
+                ) ||
+                (
+                    String(request.toUserId) === String(currentUser.id) &&
+                    String(request.fromUserId) === String(partnerId)
+                );
+
+            return isAccepted && isThisPair;
+        });
+
+        if (!acceptedConnection) {
+            alert("You can chat only with accepted connections.");
+            return;
+        }
+
+        window.location.href =
+            `../Chat/chat.html?userId=${encodeURIComponent(partnerId)}`;
+
         return;
     }
 
+    // Accept or Reject
+    const requestId = button.dataset.id;
     const connections = getConnections();
 
     const request = connections.find(item =>
@@ -275,7 +302,7 @@ document.addEventListener("click", function(event) {
 
     if (!request) return;
 
-    // Only the receiver can accept or reject
+    // Only receiver can accept or reject
     if (String(request.toUserId) !== String(currentUser.id)) {
         return;
     }
