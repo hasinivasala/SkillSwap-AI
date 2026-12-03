@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Skills | SkillSwap AI</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="https://res.cloudinary.com/bwxv8bdn/image/upload/v1796287269/YBmudN9M_LECKP_FZhBw7_DXIUaYGf.png" alt="SkillSwap AI Logo">
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="explore.html" class="nav-link active">Explore Skills</a>
+                <a href="#" class="nav-link">My Connections</a>
+                <a href="#" class="nav-link">My Profile</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#" class="nav-link">Settings</a>
+                <button class="logout-btn" id="logoutBtn">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="topbar">
+                <div>
+                    <h2>Explore Skills</h2>
+                    <p>Discover people and exchange skills.</p>
+                </div>
+            </div>
+
+            <section class="welcome-section">
+                <h1>Find Your Next <span>Skill Partner!</span></h1>
+                <p>Explore skills, connect with learners and grow together.</p>
+            </section>
+
+            <section>
+                <div class="section-heading">
+                    <h2>Available Skills</h2>
+                </div>
+
+                <input type="text" id="skillSearch"
+                    placeholder="Search for a skill..."
+                    style="width:100%; padding:14px; margin-bottom:20px; border-radius:8px;">
+
+                <div id="usersList" class="skills-grid"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="explore.js"></script>
+</body>
+</html>

@@ -361,7 +361,5 @@ logoutBtn.addEventListener("click", function() {
 const exploreBtn = document.getElementById("exploreBtn");
 
 exploreBtn.addEventListener("click", function() {
-
     window.location.href = "../Explore Skills/explore.html";
-
 });
