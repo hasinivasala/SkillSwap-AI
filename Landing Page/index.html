@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap AI - Exchange Your Skills</title>
+    <meta name="description" content="Learn new skills and share your knowledge with SkillSwap AI.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: white;
+            background: #0b1020;
+        }
+
+        /* Background image */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(
+                    rgba(5, 8, 22, 0.78),
+                    rgba(5, 8, 22, 0.82)
+                ),
+                url("https://res.cloudinary.com/bwxv8bdn/image/upload/v1796285101/7_Proven_Cost-Saving_Strategies_for_Canadian_Small_Businesses_in_2026.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -1;
+        }
+
+        /* Navigation */
+        header {
+            width: 100%;
+            background: rgba(9, 13, 31, 0.96);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1400px;
+            min-height: 140px;
+            margin: auto;
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            text-decoration: none;
+            min-width: 190px;
+        }
+
+        .brand img {
+            width: 210px;
+            height: 75px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .brand h2 {
+            color: white;
+            font-size: 23px;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            color: #c9baff;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #a78bfa;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 27px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .login-btn {
+            color: white;
+            border: 1px solid #aab0c5;
+        }
+
+        .login-btn:hover {
+            background: white;
+            color: #111827;
+        }
+
+        .primary-btn {
+            color: white;
+            background: linear-gradient(120deg, #2787f5, #8238ee);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(100,70,240,0.3);
+        }
+
+        /* Hero section */
+        main {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        #home {
+            min-height: 680px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 100px 6%;
+        }
+
+        #home h1 {
+            font-size: clamp(42px, 6vw, 78px);
+            line-height: 1.15;
+            max-width: 900px;
+            margin-bottom: 30px;
+        }
+
+        #home p {
+            font-size: 21px;
+            line-height: 1.7;
+            color: #e0e5f5;
+            max-width: 750px;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .secondary-btn {
+            color: white;
+            border: 1px solid white;
+        }
+
+        .secondary-btn:hover {
+            background: white;
+            color: #111827;
+        }
+
+        /* General sections */
+        section:not(#home) {
+            padding: 85px 6%;
+            background: rgba(10, 15, 35, 0.82);
+            margin-bottom: 20px;
+            border-radius: 18px;
+        }
+
+        section h2 {
+            font-size: 36px;
+            margin-bottom: 25px;
+        }
+
+        section > p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #d7dced;
+            max-width: 900px;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .feature-card {
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.06);
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #9874ff;
+        }
+
+        .feature-card h3 {
+            font-size: 21px;
+            margin-bottom: 15px;
+            color: #c5b5ff;
+        }
+
+        .feature-card p {
+            color: #d7dced;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            background: rgba(5, 8, 22, 0.95);
+            color: #c6cbe0;
+        }
+
+        /* Responsive design */
+        @media (max-width: 900px) {
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .feature-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                padding: 18px 15px;
+                gap: 18px;
+            }
+
+            .brand img {
+                width: 180px;
+                height: 65px;
+            }
+
+            .brand h2 {
+                font-size: 21px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px 22px;
+            }
+
+            .nav-links a {
+                font-size: 15px;
+            }
+
+            .nav-buttons {
+                justify-content: center;
+            }
+
+            .btn {
+                padding: 13px 18px;
+                font-size: 14px;
+            }
+
+            #home {
+                min-height: 580px;
+                padding: 75px 7%;
+            }
+
+            #home h1 {
+                font-size: 43px;
+            }
+
+            #home p {
+                font-size: 17px;
+            }
+
+            section:not(#home) {
+                padding: 55px 7%;
+            }
+
+            section h2 {
+                font-size: 29px;
+            }
+
+            .feature-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+
+            <a href="#home" class="brand">
+                <img
+                    src="https://res.cloudinary.com/bwxv8bdn/image/upload/v1796287269/YBmudN9M_LECKP_FZhBw7_DXIUaYGf.png"
+                    alt="SkillSwap logo"
+                >
+                <p>Learn • Teach • Grow Together</p>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#features">Features</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="#" class="btn login-btn">Login</a>
+                <a href="#" class="btn primary-btn">Get Started</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section id="home">
+
+            <h1>Learn Together. Grow Together.</h1>
+
+            <p>
+                Share what you know, learn what you love,
+                and connect with people who have skills to exchange.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#" class="btn primary-btn">
+                    Start Exchanging Skills
+                </a>
+
+                <a href="#how-it-works" class="btn secondary-btn">
+                    Explore How It Works
+                </a>
+            </div>
+
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+
+            <h2>What is SkillSwap AI?</h2>
+
+            <p>
+                SkillSwap AI is a platform where people connect
+                with others to exchange knowledge and learn new skills.
+                Everyone has something to teach and something to learn.
+            </p>
+
+        </section>
+
+        <!-- How It Works -->
+        <section id="how-it-works">
+
+            <h2>How SkillSwap Works</h2>
+
+            <div class="feature-container">
+
+                <div class="feature-card">
+                    <h3>1. Create Your Profile</h3>
+                    <p>
+                        Add the skills you can teach and the skills
+                        you want to learn.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>2. Find Your Match</h3>
+                    <p>
+                        Discover people whose teaching skills match
+                        your learning interests.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>3. Start Learning</h3>
+                    <p>
+                        Connect, exchange knowledge and grow together.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Features Section -->
+        <section id="features">
+
+            <h2>What Makes Us Special?</h2>
+
+            <div class="feature-container">
+
+                <div class="feature-card">
+                    <h3>Smart Skill Matching</h3>
+                    <p>
+                        Discover compatible learning partners
+                        based on shared interests.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Personalised Recommendations</h3>
+                    <p>
+                        Explore new skills based on your interests
+                        and learning goals.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Learning Roadmaps</h3>
+                    <p>
+                        Follow structured learning paths
+                        to improve your skills.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 SkillSwap AI. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
