@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SkillSwap AI</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <img
+                    src="https://res.cloudinary.com/bwxv8bdn/image/upload/v1796287269/YBmudN9M_LECKP_FZhBw7_DXIUaYGf.png"
+                    alt="SkillSwap AI Logo">
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="#" class="nav-link">Explore Skills</a>
+                <a href="#" class="nav-link">My Connections</a>
+                <a href="#" class="nav-link">My Profile</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#" class="nav-link">Settings</a>
+                <button id="logoutBtn" class="logout-btn">Logout</button>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Dashboard -->
+        <main class="main-content">
+
+            <!-- Top Bar -->
+            <header class="topbar">
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Your personal skill exchange space</p>
+                </div>
+
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <span id="headerUserName">User</span>
+                </div>
+            </header>
+
+
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div>
+                    <p class="welcome-label">WELCOME TO SKILLSWAP AI</p>
+                    <h1>Welcome back, <span id="welcomeName">User</span>!</h1>
+                    <p>
+                        Every skill you share creates an opportunity
+                        to learn something new.
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- Overview Cards -->
+            <section class="overview-section">
+
+                <div class="overview-card">
+                    <p>Skills I Can Teach</p>
+                    <h2 id="teachCount">0</h2>
+                    <span>Skills you can share</span>
+                </div>
+
+                <div class="overview-card">
+                    <p>Skills I Want to Learn</p>
+                    <h2 id="learnCount">0</h2>
+                    <span>Your learning goals</span>
+                </div>
+
+                <div class="overview-card">
+                    <p>My Skill Level</p>
+                    <h2 id="skillLevel">-</h2>
+                    <span>Your current level</span>
+                </div>
+
+            </section>
+
+
+            <!-- Skills Section -->
+            <section class="skills-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Skills</h2>
+                        <p>Here is what you shared during signup.</p>
+                    </div>
+                </div>
+
+                <div class="skills-grid">
+
+                    <div class="skill-card">
+                        <h3>Skills I Can Teach</h3>
+                        <div id="teachSkillsList" class="skill-list">
+                            No skills added yet.
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>Skills I Want to Learn</h3>
+                        <div id="learnSkillsList" class="skill-list">
+                            No learning goals added yet.
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Recommendations Section -->
+            <section class="recommendations-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Skill Recommendations</h2>
+                        <p>Discover new opportunities to exchange skills.</p>
+                    </div>
+                </div>
+
+                <div class="recommendation-card">
+                    <div>
+                        <h3>Your next learning opportunity starts here!</h3>
+                        <p>
+                            Explore other members and find people
+                            who can exchange skills with you.
+                        </p>
+                    </div>
+
+                    <button class="explore-btn" id="exploreBtn">
+                        Explore Skills
+                    </button>
+                </div>
+            </section>
+
+
+            <footer class="dashboard-footer">
+                <p>© 2026 SkillSwap AI. Learn Together. Grow Together.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>
